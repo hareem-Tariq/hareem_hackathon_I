@@ -1,0 +1,92 @@
+.chatPage {
+  min-height: calc(100vh - 120px);
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  margin-bottom: 1rem;
+  color: var(--ifm-color-primary);
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: var(--ifm-color-emphasis-700);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.chatContainer {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+  min-height: 500px;
+  position: relative;
+}
+
+/* Override the fixed positioning for the page view */
+.chatContainer :global(.chatbotContainer) {
+  position: relative !important;
+  bottom: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  max-width: 800px !important;
+  height: 600px !important;
+  margin: 0 auto;
+}
+
+.chatContainer :global(.chatbotToggle) {
+  display: none !important;
+}
+
+.instructions {
+  background: var(--ifm-color-emphasis-100);
+  padding: 2rem;
+  border-radius: 8px;
+  margin-top: 2rem;
+}
+
+.instructions h3 {
+  margin-bottom: 1rem;
+  color: var(--ifm-color-primary);
+}
+
+.instructions ul {
+  list-style: none;
+  padding: 0;
+}
+
+.instructions li {
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.instructions li:before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--ifm-color-success);
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .chatPage {
+    padding: 1rem;
+  }
+  
+  .chatContainer :global(.chatbotContainer) {
+    height: 500px !important;
+  }
+  
+  .instructions {
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  qdrant:
+    image: qdrant/qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      - QDRANT_HOST=0.0.0.0
+    restart: unless-stopped
+
+  rag-chatbot:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - FASTAPI_HOST=0.0.0.0
+      - FASTAPI_PORT=8000
+      - DOCS_PATH=./docs-site/docs
+    depends_on:
+      - qdrant
+    volumes:
+      - ../docs-site/docs:/app/docs-site/docs:ro
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:

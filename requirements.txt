@@ -1,0 +1,17 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+gunicorn==21.2.0
+qdrant-client>=1.16.0
+groq>=1.0.0
+sentence-transformers>=5.2.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+python-dotenv==1.0.0
+python-multipart==0.0.6
+markdown==3.5.1
+beautifulsoup4==4.12.2
+tiktoken
+numpy
+pydantic
+httpx
+scipy>=1.16.0
